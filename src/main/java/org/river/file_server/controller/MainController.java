@@ -9,6 +9,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.*;
 
+import org.river.file_server.Utils.SystemUtil;
 import org.river.file_server.common.Result;
 import org.river.file_server.entity.FileInfo;
 import org.slf4j.Logger;
@@ -26,6 +27,12 @@ public class MainController {
     private String basePathStr;
     private final static Logger logger = LoggerFactory.getLogger(MainController.class);
     private static final String REQUEST_ILLEGAL_ERROR = "request path is illegal";
+
+
+    @GetMapping("systemInfo")
+    public Result<?> getSysInfo() {
+        return Result.success("获取系统信息成功", SystemUtil.getSystemInfo());
+    }
 
     @GetMapping("/getDirChildren")
     public Result<?> getDirectoryChildren(@RequestParam String path) throws IOException {
@@ -75,4 +82,6 @@ public class MainController {
         }
         return Result.success(message, fileList);
     }
+
+
 }

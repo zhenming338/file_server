@@ -1,10 +1,11 @@
 
 server:
-  port: 9998
+  port: 9999
 file:
   path: ${file.path}
   host: ${file.host}
   port: ${server.port}
+  tokenTarget: river
 spring:
   profiles:
     include:
